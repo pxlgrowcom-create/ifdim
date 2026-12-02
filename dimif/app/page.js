@@ -3,10 +3,19 @@ import Link from "next/link";
 import I from "@/components/Icons";
 import { HC } from "@/components/UI";
 import { fmt } from "@/data/districts";
+import { FAQ_SCHEMA } from "@/data/seo";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Часті питання про нерухомість Івано-Франківська",
+  "mainEntity": FAQ_SCHEMA.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+};
 
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <header style={{ textAlign: "center", padding: "80px 24px 64px", background: "linear-gradient(168deg, #FAFAF7 0%, #f0f7f2 35%, #e8f0ea 65%, #F0EDE5 100%)", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "radial-gradient(circle at 25% 50%, rgba(45,106,79,.05), transparent 50%), radial-gradient(circle at 75% 30%, rgba(221,161,94,.05), transparent 50%)" }} />
         <div style={{ position: "relative", zIndex: 1 }}>
@@ -18,7 +27,7 @@ export default function HomePage() {
           </h1>
           <p style={{ fontSize: 20, color: "#7a7a72", maxWidth: 620, margin: "0 auto 52px", lineHeight: 1.7, animation: "fadeUp .5s ease .2s both" }}>Порівняй райони та новобудови, розрахуй єОселя, підбери квартиру від забудовника — ціни, карта, калькулятори</p>
           <div style={{ display: "flex", gap: 20, flexWrap: "wrap", justifyContent: "center", maxWidth: 720, margin: "0 auto", animation: "fadeUp .5s ease .3s both" }}>
-            {[["$910", "/м²", "середня ціна", "+15% комфорт"], ["185", "ЖК", "черг у продажу", "135 будується"], ["~$430", "/міс", "оренда квартири", "+23% рік"]].map(([n, u, l, a], i) => (
+            {[["$1000", "/м²", "середня ціна", "+15% комфорт"], ["185", "ЖК", "черг у продажу", "135 будується"], ["~$450", "/міс", "оренда квартири", "+23% рік"]].map(([n, u, l, a], i) => (
               <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "28px 22px", borderRadius: 24, background: "rgba(255,255,255,.65)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,.5)", boxShadow: "0 4px 20px rgba(0,0,0,.04)", flex: "1 1 180px", minWidth: 160 }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 3 }}>
                   <span style={{ fontFamily: "Georgia, serif", fontSize: 44, fontWeight: 800, color: "#2D6A4F", lineHeight: 1 }}>{n}</span>

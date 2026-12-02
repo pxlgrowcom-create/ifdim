@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { fmt, RD } from "@/data/districts";
+import { fmt, RD, LOGISTICS } from "@/data/districts";
 import { SL, Chip } from "@/components/UI";
 import { BrigadeForm } from "@/components/Forms";
 import I from "@/components/Icons";
@@ -33,10 +33,11 @@ export default function RepairClient() {
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {Object.entries(RD).map(([id, r]) => (
               <Chip key={id} active={repI.includes(id)} onClick={() => toggleR(id)} style={{ borderRadius: 16, padding: "16px 22px", justifyContent: "flex-start" }}>
-                {I[r.ic](22)} <div style={{ textAlign: "left" }}><div style={{ fontWeight: 700 }}>{r.name}</div><div style={{ fontSize: 13, opacity: .7, fontWeight: 400 }}>Мат: ${r.matMin}–{r.matMax}/м² + Робота: ${r.workMin}–{r.workMax}/м²</div></div>
+                {I[r.ic](22)} <div style={{ textAlign: "left" }}><div style={{ fontWeight: 700 }}>{r.name}</div><div style={{ fontSize: 13, opacity: .7, fontWeight: 400 }}>{r.allIn ? <>Матеріали + робота: ${r.workMin}–{r.workMax}/м²</> : <>Мат: ${r.matMin}–{r.matMax}/м² + Робота: ${r.workMin}–{r.workMax}/м²</>}</div></div>
               </Chip>
             ))}
           </div>
+          <div style={{ fontSize: 13, color: "#7a7a72", marginTop: 14, lineHeight: 1.5 }}>Ціни матеріалів включають доставку та логістику (+{Math.round(LOGISTICS * 100)}%).</div>
         </div>
         <div>
           <div style={{ ...panelBg, padding: "36px 24px" }}>

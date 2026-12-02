@@ -12,21 +12,21 @@ const panelBg = { background: "linear-gradient(145deg, #2D6A4F, #1B4332)", borde
 const panelGlow = <div style={{ position: "absolute", top: -60, right: -60, width: 180, height: 180, borderRadius: "50%", background: "rgba(82,183,136,.15)", pointerEvents: "none" }} />;
 
 export default function EoseliaClient() {
-  const [eoP, setEoP] = useState(30000);
+  const [eoP, setEoP] = useState(33000);
   const [eoR, setEoR] = useState(7);
   const eoDown = Math.round(eoP * 0.2), eoLoan = eoP - eoDown, eoMR = eoR / 100 / 12;
   const eoPay = Math.round(eoLoan * eoMR / (1 - Math.pow(1 + eoMR, -240))), eoTot = eoPay * 240;
 
   return (
     <section style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 60px" }}>
-      <SL iconKey="calculator" text="єОселя 2026" />
+      <SL iconKey="calculator" text="єОселя 2027" />
       <h2 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>єОселя — калькулятор та умови програми</h2>
       <p style={{ color: "#7a7a72", fontSize: 18, marginBottom: 32 }}>Державна іпотека під 3% (ВПО, військові) та 7% (медики, педагоги). Розрахунок платежу, хто має право, список акредитованих ЖК Івано-Франківська. Банки: Ощадбанк, ПриватБанк, Укргазбанк.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 28 }}>
         <div style={card}>
           <div style={{ marginBottom: 28 }}>
             <label style={{ fontSize: 16, fontWeight: 600, color: "#7a7a72", display: "flex", justifyContent: "space-between", alignItems: "center" }}>Вартість квартири<strong style={{ color: "#2D6A4F", fontSize: 26, fontFamily: "Georgia, serif" }}>${fmt(eoP)}</strong></label>
-            <input type="range" min={12000} max={75000} step={1000} value={eoP} onChange={e => setEoP(+e.target.value)} style={slider} />
+            <input type="range" min={12000} max={85000} step={1000} value={eoP} onChange={e => setEoP(+e.target.value)} style={slider} />
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#bbb", marginTop: 6 }}><span>$12 000</span><span>$75 000</span></div>
           </div>
           <div style={{ marginBottom: 24 }}>

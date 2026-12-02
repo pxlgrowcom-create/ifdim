@@ -12,17 +12,19 @@ export const distMin = (lat1,lng1,lat2,lng2) => {
 export const POI_CENTER = [48.9227, 24.7104];
 export const POI_STATION = [48.9252, 24.7234];
 
+// Ціни новобудов: середня по 10 районах $1000/м² (грудень 2026), різниця між районами збережена.
+// Оренда: ~$450/міс (1-кімн., область, серпень 2026), пропорційно по районах.
 export const DISTRICTS = [
-  { id:"pozytron", name:"Позитрон", lat:48.916, lng:24.737, pMin:820, pMax:950, r1k:350, r2k:480, r3k:600, schools:4, kg:3, transport:9, green:7, quiet:6, nb:12, desc:"Найбільший район, ТРЦ Veles Mall, METRO." },
-  { id:"kaskad", name:"Каскад", lat:48.938, lng:24.740, pMin:860, pMax:1000, r1k:370, r2k:500, r3k:620, schools:3, kg:3, transport:8, green:8, quiet:7, nb:8, desc:"Сучасний район, Вовчинецькі пагорби." },
-  { id:"center", name:"Центр", lat:48.922, lng:24.712, pMin:1050, pMax:1250, r1k:420, r2k:580, r3k:750, schools:5, kg:4, transport:10, green:6, quiet:3, nb:3, desc:"Пішохідна зона, кав'ярні, театри." },
-  { id:"pasichna", name:"Пасічна", lat:48.938, lng:24.688, pMin:780, pMax:920, r1k:300, r2k:420, r3k:530, schools:2, kg:2, transport:6, green:9, quiet:9, nb:5, desc:"Тиша, зелень, свіже повітря." },
-  { id:"knyahynyn", name:"Княгинин", lat:48.929, lng:24.705, pMin:840, pMax:980, r1k:380, r2k:500, r3k:620, schools:3, kg:2, transport:7, green:7, quiet:7, nb:10, desc:"Набережна, нові ЖК. Район що росте." },
-  { id:"naberezhna", name:"Набережна", lat:48.925, lng:24.695, pMin:1000, pMax:1200, r1k:430, r2k:580, r3k:720, schools:2, kg:2, transport:7, green:8, quiet:8, nb:4, desc:"Преміум, Manhattan UP, Міське озеро." },
-  { id:"kalynova", name:"Калинова Слобода", lat:48.901, lng:24.682, pMin:750, pMax:880, r1k:280, r2k:400, r3k:500, schools:2, kg:2, transport:7, green:7, quiet:7, nb:6, desc:"Бюджетний, активно розвивається." },
-  { id:"budivelnykiv", name:"Будівельників", lat:48.918, lng:24.720, pMin:720, pMax:860, r1k:270, r2k:380, r3k:480, schools:3, kg:2, transport:7, green:6, quiet:6, nb:4, desc:"Доступний, школи, садки." },
-  { id:"bam", name:"БАМ", lat:48.904, lng:24.712, pMin:650, pMax:790, r1k:230, r2k:330, r3k:420, schools:1, kg:1, transport:5, green:7, quiet:8, nb:2, desc:"Найдешевший, приватний сектор." },
-  { id:"vokzal", name:"Вокзал", lat:48.923, lng:24.718, pMin:790, pMax:930, r1k:320, r2k:440, r3k:550, schools:2, kg:2, transport:9, green:5, quiet:4, nb:3, desc:"Біля вокзалу, зручний транспорт." },
+  { id:"pozytron", name:"Позитрон", lat:48.916, lng:24.737, pMin:910, pMax:1050, r1k:370, r2k:500, r3k:630, schools:4, kg:3, transport:9, green:7, quiet:6, nb:12, desc:"Найбільший район, ТРЦ Veles Mall, METRO." },
+  { id:"kaskad", name:"Каскад", lat:48.938, lng:24.740, pMin:950, pMax:1110, r1k:390, r2k:520, r3k:650, schools:3, kg:3, transport:8, green:8, quiet:7, nb:8, desc:"Сучасний район, Вовчинецькі пагорби." },
+  { id:"center", name:"Центр", lat:48.922, lng:24.712, pMin:1170, pMax:1390, r1k:440, r2k:610, r3k:780, schools:5, kg:4, transport:10, green:6, quiet:3, nb:3, desc:"Пішохідна зона, кав'ярні, театри." },
+  { id:"pasichna", name:"Пасічна", lat:48.938, lng:24.688, pMin:870, pMax:1020, r1k:310, r2k:440, r3k:550, schools:2, kg:2, transport:6, green:9, quiet:9, nb:5, desc:"Тиша, зелень, свіже повітря." },
+  { id:"knyahynyn", name:"Княгинин", lat:48.929, lng:24.705, pMin:930, pMax:1090, r1k:400, r2k:520, r3k:650, schools:3, kg:2, transport:7, green:7, quiet:7, nb:10, desc:"Набережна, нові ЖК. Район що росте." },
+  { id:"naberezhna", name:"Набережна", lat:48.925, lng:24.695, pMin:1110, pMax:1330, r1k:450, r2k:610, r3k:750, schools:2, kg:2, transport:7, green:8, quiet:8, nb:4, desc:"Преміум, Manhattan UP, Міське озеро." },
+  { id:"kalynova", name:"Калинова Слобода", lat:48.901, lng:24.682, pMin:830, pMax:980, r1k:290, r2k:420, r3k:520, schools:2, kg:2, transport:7, green:7, quiet:7, nb:6, desc:"Бюджетний, активно розвивається." },
+  { id:"budivelnykiv", name:"Будівельників", lat:48.918, lng:24.720, pMin:800, pMax:950, r1k:280, r2k:400, r3k:500, schools:3, kg:2, transport:7, green:6, quiet:6, nb:4, desc:"Доступний, школи, садки." },
+  { id:"bam", name:"БАМ", lat:48.904, lng:24.712, pMin:720, pMax:880, r1k:240, r2k:350, r3k:440, schools:1, kg:1, transport:5, green:7, quiet:8, nb:2, desc:"Найдешевший, приватний сектор." },
+  { id:"vokzal", name:"Вокзал", lat:48.923, lng:24.718, pMin:880, pMax:1030, r1k:330, r2k:460, r3k:580, schools:2, kg:2, transport:9, green:5, quiet:4, nb:3, desc:"Біля вокзалу, зручний транспорт." },
 ];
 
 export const DICON = {
@@ -50,19 +52,25 @@ export function scoreD(d, sel) {
   return Math.round(s / w);
 }
 
+// Середня вартість ремонту + меблів за м² з калькулятора ремонту (з коефіцієнтом площі)
+export function repairAvgPerM2(area) {
+  const c = Math.round((0.6 + 40 / area) * 100) / 100;
+  return Object.values(RD).reduce((s, r) => s + ((r.matMin + r.workMin + r.matMax + r.workMax) / 2) * (r.scaled ? c : 1), 0);
+}
+
 export function investScore(d, rooms) {
   const r = rooms || 1;
   const area = r === 1 ? 40 : r === 2 ? 65 : 90;
   const avgP = (d.pMin + d.pMax) / 2;
-  const totalInv = avgP * area + 350 * area;
+  const totalInv = avgP * area + repairAvgPerM2(area) * area;
   const rent = d["r" + r + "k"];
   const roi = (rent * 11) / totalInv * 100;
   const uniCoords = [[48.9293,24.6964],[48.9150,24.7010],[48.9215,24.7089]];
   const uniTimes = uniCoords.map(([la,lo]) => distMin(d.lat, d.lng, la, lo));
   const proxAvg = uniTimes.reduce((s, t) => s + t, 0) / uniTimes.length;
   const xS = Math.min(1, Math.max(0, (18 - proxAvg) / 12));
-  const yS = Math.min(1, Math.max(0, (roi - 5.5) / 2.5));
-  const pS = Math.min(1, Math.max(0, (1100 - avgP) / 400));
+  const yS = Math.min(1, Math.max(0, (roi - 4.9) / 2.2));
+  const pS = Math.min(1, Math.max(0, (1220 - avgP) / 445));
   const nS = Math.min(1, Math.max(0, (d.nb - 2) / 8));
   const raw = xS * 0.50 + yS * 0.20 + pS * 0.15 + nS * 0.15;
   return Math.min(10, Math.max(5, Math.round((5 + raw * 5.5) * 10) / 10));
@@ -73,10 +81,22 @@ export function fmtK(n) { return n >= 1000 ? "$" + (n / 1000).toFixed(1).replace
 export function roomsFromArea(a) { return a <= 40 ? 1 : a <= 65 ? 2 : 3; }
 
 // ═══ Repair data ═══
-export const RD = {
-  floor: { name: "Стяжка підлоги", ic: "layers", matMin: 3.5, matMax: 4, workMin: 3.5, workMax: 4.5, scaled: false },
-  electro: { name: "Електромонтаж", ic: "zap", matMin: 8, matMax: 10, workMin: 10, workMax: 13, scaled: false },
-  heat: { name: "Опалення (котел + матеріали + робота)", ic: "flame", matMin: 26, matMax: 30, workMin: 10, workMax: 13, scaled: false },
-  finish: { name: "Фінішні роботи (штукатурка, шпаклівка, фарба, плитка, підлога)", ic: "paintBrush", matMin: 50, matMax: 80, workMin: 75, workMax: 110, scaled: true },
+// $/м² підлоги, курс 45 грн/$. Фінішні роботи: стіни = підлога × 3 × 1330 грн + стеля, підлога, плитка; без коефіцієнта площі.
+// Коефіцієнт площі — тільки для меблів і техніки.
+// Стяжка ~700 грн/м² — одна ціна за матеріали і роботу. Фінішні роботи — прайс майстрів (грудень 2026),
+// матеріали для фінішу — оцінка. Електрика — калькуляція на 100 м². Опалення+каналізація: 193 870 грн на 100 м² разом з роботою (≈58 000 грн), курс 43.
+const RD_BASE = {
+  floor: { name: "Стяжка підлоги", ic: "layers", matMin: 0, matMax: 0, workMin: 14, workMax: 17, scaled: false, allIn: true },
+  electro: { name: "Електромонтаж", ic: "zap", matMin: 8, matMax: 10, workMin: 10, workMax: 13, scaled: false, logistics: true },
+  heat: { name: "Опалення та каналізація (котел, труби, розводка)", ic: "flame", matMin: 27, matMax: 31.5, workMin: 11, workMax: 13.5, scaled: false, logistics: true },
+  finish: { name: "Фінішні роботи (штукатурка, шпаклівка, фарба, плитка, підлога)", ic: "paintBrush", matMin: 50, matMax: 80, workMin: 120, workMax: 146, scaled: false, logistics: true },
   furniture: { name: "Меблі + техніка (кухня, ванна, спальня, побутова)", ic: "sofa", matMin: 75, matMax: 115, workMin: 20, workMax: 28, scaled: true },
 };
+
+// Доставка та логістика матеріалів: +7% (доставка на об'єкт, розвантаження, підйом, довози).
+// Меблі не враховуються — там доставка і збірка вже в ціні.
+export const LOGISTICS = 0.07;
+const r1 = n => Math.round(n * 10) / 10;
+export const RD = Object.fromEntries(Object.entries(RD_BASE).map(([k, r]) => [k,
+  r.logistics ? { ...r, matMin: r1(r.matMin * (1 + LOGISTICS)), matMax: r1(r.matMax * (1 + LOGISTICS)) } : r]));
+
