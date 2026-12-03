@@ -11,17 +11,26 @@ const slider = { width: "100%", accentColor: "#2D6A4F", cursor: "pointer", heigh
 const panelBg = { background: "linear-gradient(145deg, #2D6A4F, #1B4332)", borderRadius: 24, color: "#fff", position: "relative", overflow: "hidden" };
 const panelGlow = <div style={{ position: "absolute", top: -60, right: -60, width: 180, height: 180, borderRadius: "50%", background: "rgba(82,183,136,.15)", pointerEvents: "none" }} />;
 
+// Курс для перерахунку в гривні (кредит видається в гривнях)
+const UAH = 45;
+
 export default function EoseliaClient() {
   const [eoP, setEoP] = useState(33000);
   const [eoR, setEoR] = useState(7);
-  const eoDown = Math.round(eoP * 0.2), eoLoan = eoP - eoDown, eoMR = eoR / 100 / 12;
-  const eoPay = Math.round(eoLoan * eoMR / (1 - Math.pow(1 + eoMR, -240))), eoTot = eoPay * 240;
+  const [eoD, setEoD] = useState(20);
+  // єОселя: перші 10 років базова ставка (3% або 7%), з 11-го року +3 п.п. (6% або 10%)
+  const eoDown = Math.round(eoP * eoD / 100), eoLoan = eoP - eoDown;
+  const ann = (P, r, n) => { const m = r / 1200; return P * m / (1 - Math.pow(1 + m, -n)); };
+  const m1 = eoR / 1200, p1 = ann(eoLoan, eoR, 240);
+  const bal10 = eoLoan * Math.pow(1 + m1, 120) - p1 * (Math.pow(1 + m1, 120) - 1) / m1;
+  const p2 = ann(bal10, eoR + 3, 120);
+  const eoPay = Math.round(p1), eoPay2 = Math.round(p2), eoTot = Math.round(p1 * 120 + p2 * 120);
 
   return (
     <section style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 60px" }}>
       <SL iconKey="calculator" text="єОселя 2027" />
-      <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>єОселя в Івано-Франківську — калькулятор та умови</h1>
-      <p style={{ color: "#7a7a72", fontSize: 18, marginBottom: 32 }}>Державна іпотека під 3% (ВПО, військові) та 7% (медики, педагоги). Розрахунок платежу, хто має право, список акредитованих ЖК Івано-Франківська. Банки: Ощадбанк, ПриватБанк, Укргазбанк.</p>
+      <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Калькулятор єОселя: розрахунок платежу та умови</h1>
+      <p style={{ color: "#7a7a72", fontSize: 18, marginBottom: 32 }}>Державна іпотека під 3% (військові, ветерани, медики, педагоги, науковці) або 7% (ВПО та інші громадяни без власного житла). З 11-го року ставка зростає на 3 п.п. — калькулятор це враховує. Ставки однакові в Ощадбанку, ПриватБанку, Укргазбанку та інших банках-партнерах.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 28 }}>
         <div style={card}>
           <div style={{ marginBottom: 28 }}>
@@ -29,23 +38,28 @@ export default function EoseliaClient() {
             <input type="range" min={12000} max={85000} step={1000} value={eoP} onChange={e => setEoP(+e.target.value)} style={slider} />
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#bbb", marginTop: 6 }}><span>$12 000</span><span>$85 000</span></div>
           </div>
+          <div style={{ marginBottom: 28 }}>
+            <label style={{ fontSize: 16, fontWeight: 600, color: "#7a7a72", display: "flex", justifyContent: "space-between", alignItems: "center" }}>Перший внесок<strong style={{ color: "#2D6A4F", fontSize: 26, fontFamily: "Georgia, serif" }}>{eoD}%</strong></label>
+            <input type="range" min={10} max={50} step={5} value={eoD} onChange={e => setEoD(+e.target.value)} style={slider} />
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#bbb", marginTop: 6 }}><span>10% (до 25 років)</span><span>50%</span></div>
+          </div>
           <div style={{ marginBottom: 24 }}>
             <label style={{ fontSize: 16, fontWeight: 600, color: "#7a7a72", display: "block", marginBottom: 12 }}>Категорія:</label>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <Chip active={eoR === 3} onClick={() => setEoR(3)}>3% — Військовий / Медик</Chip>
-              <Chip active={eoR === 7} onClick={() => setEoR(7)}>7% — Загальна</Chip>
+              <Chip active={eoR === 3} onClick={() => setEoR(3)}>3% — військові, ветерани, медики, педагоги, науковці</Chip>
+              <Chip active={eoR === 7} onClick={() => setEoR(7)}>7% — ВПО та всі без власного житла</Chip>
             </div>
           </div>
           <div style={infoB}>
-            {[["Початковий внесок (20%)", "$" + fmt(eoDown)], ["Сума кредиту", "$" + fmt(eoLoan)], ["Ставка / Термін", eoR + "% / 20 років"]].map(([l, v], i) => (
+            {[["Перший внесок (" + eoD + "%)", "$" + fmt(eoDown) + " ≈ " + fmt(eoDown * UAH) + " грн"], ["Сума кредиту", "$" + fmt(eoLoan) + " ≈ " + fmt(eoLoan * UAH) + " грн"], ["Ставка / Термін", eoR + "% → " + (eoR + 3) + "% / 20 років"]].map(([l, v], i) => (
               <div key={i} style={{ display: "flex", justifyContent: "space-between", marginBottom: i < 2 ? 14 : 0, fontSize: 17, padding: "4px 0" }}><span style={{ color: "#7a7a72" }}>{l}</span><strong>{v}</strong></div>
             ))}
           </div>
           <div style={{ ...panelBg, padding: "32px 24px", marginTop: 28 }}>
             {panelGlow}
             <div style={{ display: "flex", justifyContent: "space-around", textAlign: "center", flexWrap: "wrap", gap: 20, position: "relative", zIndex: 1 }}>
-              {[[fmt(eoPay), "платіж/міс"], [fmt(eoTot), "загалом за 20р"], [fmt(eoTot - eoLoan), "переплата"]].map(([v, l], i) => (
-                <div key={i}><div style={{ fontFamily: "Georgia, serif", fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 800, lineHeight: 1 }}>${v}</div><div style={{ fontSize: 14, opacity: .7, marginTop: 6 }}>{l}</div></div>
+              {[[eoPay, "платіж/міс, роки 1–10"], [eoPay2, "платіж/міс, роки 11–20"], [eoTot - eoLoan, "переплата за 20 років"]].map(([v, l], i) => (
+                <div key={i}><div style={{ fontFamily: "Georgia, serif", fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 800, lineHeight: 1 }}>${fmt(v)}</div><div style={{ fontSize: 14, opacity: .85, marginTop: 6 }}>≈ {fmt(v * UAH)} грн</div><div style={{ fontSize: 14, opacity: .7, marginTop: 4 }}>{l}</div></div>
               ))}
             </div>
           </div>

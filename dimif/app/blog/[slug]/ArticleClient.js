@@ -26,7 +26,7 @@ export default function ArticleClient({ article, related = [], updated }) {
         {updated && <><span>·</span><span>оновлено {new Date(updated).toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"})}</span></>}
       </div>
       <div style={{fontSize:17,lineHeight:1.8,color:"#333"}}>
-        {article.content.split("\n\n").map((p,i) => <p key={i} style={{marginBottom:20}}>{p}</p>)}
+        {article.content.split("\n\n").map((p,i) => <p key={i} style={{marginBottom:20,whiteSpace:"pre-line"}}>{p}</p>)}
       </div>
       <div style={{marginTop:40,padding:24,borderRadius:20,background:"linear-gradient(135deg,#f0fdf4,#dcfce7)",border:"1px solid rgba(45,106,79,.12)"}}>
         <div style={{fontSize:18,fontWeight:700,marginBottom:8}}>{ctaT}</div>

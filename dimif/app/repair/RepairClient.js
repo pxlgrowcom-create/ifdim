@@ -20,7 +20,7 @@ export default function RepairClient() {
   return (
     <section style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 60px" }}>
       <SL iconKey="wrench" text="Ремонт" />
-      <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Калькулятор ремонту квартири в Івано-Франківську</h1>
+      <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Ремонт квартири під ключ в Івано-Франківську: калькулятор ціни</h1>
       <p style={{ color: "#7a7a72", fontSize: 18, marginBottom: 32 }}>Розрахуйте вартість ремонту в ІФ</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 28 }}>
         <div style={card}>
