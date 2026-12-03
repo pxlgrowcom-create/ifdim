@@ -1,14 +1,14 @@
 import RepairClient from "./RepairClient";
-import { SEO } from "@/data/seo";
+import { pageMeta } from "@/data/seo";
+import SeoText from "@/components/SeoText";
 
-export const metadata = {
-  title: SEO.repair.title,
-  description: SEO.repair.description,
-  keywords: SEO.repair.keywords,
-  alternates: { canonical: SEO.repair.canonical },
-  openGraph: { title: SEO.repair.title, description: SEO.repair.description, url: SEO.repair.canonical },
-};
+export const metadata = pageMeta("repair");
 
 export default function RepairPage() {
-  return <RepairClient />;
+  return (
+    <>
+      <RepairClient />
+      <SeoText page="repair" />
+    </>
+  );
 }

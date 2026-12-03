@@ -1,14 +1,14 @@
 import BlogClient from "./BlogClient";
-import { SEO } from "@/data/seo";
+import { pageMeta } from "@/data/seo";
+import SeoText from "@/components/SeoText";
 
-export const metadata = {
-  title: SEO.blog.title,
-  description: SEO.blog.description,
-  keywords: SEO.blog.keywords,
-  alternates: { canonical: SEO.blog.canonical },
-  openGraph: { title: SEO.blog.title, description: SEO.blog.description, url: SEO.blog.canonical },
-};
+export const metadata = pageMeta("blog");
 
 export default function BlogPage() {
-  return <BlogClient />;
+  return (
+    <>
+      <BlogClient />
+      <SeoText page="blog" />
+    </>
+  );
 }

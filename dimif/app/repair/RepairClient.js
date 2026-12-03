@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { fmt, RD, LOGISTICS } from "@/data/districts";
+import { fmt, RD, LOGISTICS, areaCoef } from "@/data/districts";
 import { SL, Chip } from "@/components/UI";
 import { BrigadeForm } from "@/components/Forms";
 import I from "@/components/Icons";
@@ -13,15 +13,14 @@ const warmCard = { background: "linear-gradient(145deg, #FEFDF5, #FEF9E7)", bord
 
 export default function RepairClient() {
   const [repA, setRepA] = useState(50);
-  const [repI, setRepI] = useState(["floor", "electro", "heat"]);
+  const [repI, setRepI] = useState(["floor", "electro", "heat", "finish", "furniture"]);
   const toggleR = (id) => setRepI(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]);
-  const areaCoef = Math.round((0.6 + 40 / repA) * 100) / 100;
-  const repTot = repI.reduce((s, id) => { const r = RD[id]; const c = r.scaled ? areaCoef : 1; return { min: s.min + (r.matMin + r.workMin) * c * repA, max: s.max + (r.matMax + r.workMax) * c * repA }; }, { min: 0, max: 0 });
+  const repTot = repI.reduce((s, id) => { const r = RD[id]; const c = areaCoef(r, repA); return { min: s.min + (r.matMin + r.workMin) * c * repA, max: s.max + (r.matMax + r.workMax) * c * repA }; }, { min: 0, max: 0 });
 
   return (
     <section style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 60px" }}>
       <SL iconKey="wrench" text="Ремонт" />
-      <h2 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Калькулятор ремонту</h2>
+      <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Калькулятор ремонту квартири в Івано-Франківську</h1>
       <p style={{ color: "#7a7a72", fontSize: 18, marginBottom: 32 }}>Розрахуйте вартість ремонту в ІФ</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 28 }}>
         <div style={card}>
@@ -53,7 +52,7 @@ export default function RepairClient() {
           </div>
           {repI.length > 0 && <div style={{ ...warmCard, marginTop: 20 }}>
             <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}>{I.fileText(20, "#2D6A4F")} Деталізація</div>
-            {repI.map((id, i) => { const r = RD[id]; const c = r.scaled ? areaCoef : 1; const mn = Math.round((r.matMin + r.workMin) * c * repA); const mx = Math.round((r.matMax + r.workMax) * c * repA); return (
+            {repI.map((id, i) => { const r = RD[id]; const c = areaCoef(r, repA); const mn = Math.round((r.matMin + r.workMin) * c * repA); const mx = Math.round((r.matMax + r.workMax) * c * repA); return (
               <div key={id} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, fontSize: 15, padding: "12px 0", borderBottom: i < repI.length - 1 ? "1px solid rgba(0,0,0,.06)" : "none" }}>
                 <span style={{ display: "flex", alignItems: "flex-start", gap: 8, flex: 1, minWidth: 0, lineHeight: 1.4 }}><span style={{ flexShrink: 0, marginTop: 1 }}>{I[r.ic](16, "#2D6A4F")}</span> {r.name}</span>
                 <strong style={{ flexShrink: 0, whiteSpace: "nowrap", textAlign: "right" }}>${fmt(mn)}–${fmt(mx)}</strong>

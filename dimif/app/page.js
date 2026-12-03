@@ -4,6 +4,7 @@ import I from "@/components/Icons";
 import { HC } from "@/components/UI";
 import { fmt } from "@/data/districts";
 import { FAQ_SCHEMA } from "@/data/seo";
+import SeoText from "@/components/SeoText";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -23,7 +24,7 @@ export default function HomePage() {
             {I.mapPin(16, "#2D6A4F")} Івано-Франківськ
           </div>
           <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(42px, 5.5vw, 72px)", fontWeight: 800, lineHeight: 1.08, maxWidth: 820, margin: "0 auto 24px", animation: "fadeUp .5s ease .1s both" }}>
-            Купити <span style={{ color: "#2D6A4F", position: "relative", display: "inline-block" }}>квартиру<span style={{ position: "absolute", bottom: -2, left: 0, right: 0, height: 5, background: "linear-gradient(90deg, #2D6A4F, #52B788)", borderRadius: 3, opacity: 0.25 }} /></span> у Франківську
+            Купити <span style={{ color: "#2D6A4F", position: "relative", display: "inline-block" }}>квартиру<span style={{ position: "absolute", bottom: -2, left: 0, right: 0, height: 5, background: "linear-gradient(90deg, #2D6A4F, #52B788)", borderRadius: 3, opacity: 0.25 }} /></span> в Івано-Франківську
           </h1>
           <p style={{ fontSize: 20, color: "#7a7a72", maxWidth: 620, margin: "0 auto 52px", lineHeight: 1.7, animation: "fadeUp .5s ease .2s both" }}>Порівняй райони та новобудови, розрахуй єОселя, підбери квартиру від забудовника — ціни, карта, калькулятори</p>
           <div style={{ display: "flex", gap: 20, flexWrap: "wrap", justifyContent: "center", maxWidth: 720, margin: "0 auto", animation: "fadeUp .5s ease .3s both" }}>
@@ -53,6 +54,16 @@ export default function HomePage() {
           <HC iconKey="wrench" title="Ремонт" desc="Калькулятор вартості під ключ" href="/repair" delay={0.4} />
           <HC iconKey="fileText" title="Блог" desc="Поради, ціни, аналітика" href="/blog" delay={0.5} />
         </div>
+      </section>
+      <SeoText page="home" />
+      <section style={{ maxWidth: 900, margin: "0 auto", padding: "0 24px 72px" }}>
+        <h2 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 800, marginBottom: 20 }}>Часті питання</h2>
+        {FAQ_SCHEMA.map((f, i) => (
+          <details key={i} style={{ background: "#fff", border: "1px solid rgba(0,0,0,.06)", borderRadius: 16, padding: "16px 20px", marginBottom: 10 }}>
+            <summary style={{ fontSize: 17, fontWeight: 700, cursor: "pointer" }}>{f.q}</summary>
+            <p style={{ fontSize: 15, lineHeight: 1.7, color: "#555", marginTop: 10 }}>{f.a}</p>
+          </details>
+        ))}
       </section>
     </>
   );

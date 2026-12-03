@@ -75,7 +75,7 @@ export default function MapClient() {
         .poi:hover .lbl { opacity: 1; }
       `}</style>
 
-      <h2 style={{fontFamily:"Georgia,serif",fontSize:30,fontWeight:800,marginBottom:4}}>Карта новобудов Івано-Франківська</h2>
+      <h1 style={{fontFamily:"Georgia,serif",fontSize:30,fontWeight:800,marginBottom:4}}>Карта новобудов Івано-Франківська</h1>
       <p style={{color:"#7a7a72",fontSize:15,marginBottom:16}}>38 новобудов та ЖК на карті — садочки, ліцеї, університети, ТЦ. Натисніть — побачите відстань.</p>
 
       {/* Object dropdown selector */}

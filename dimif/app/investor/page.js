@@ -1,14 +1,14 @@
 import InvestorClient from "./InvestorClient";
-import { SEO } from "@/data/seo";
+import { pageMeta } from "@/data/seo";
+import SeoText from "@/components/SeoText";
 
-export const metadata = {
-  title: SEO.investor.title,
-  description: SEO.investor.description,
-  keywords: SEO.investor.keywords,
-  alternates: { canonical: SEO.investor.canonical },
-  openGraph: { title: SEO.investor.title, description: SEO.investor.description, url: SEO.investor.canonical },
-};
+export const metadata = pageMeta("investor");
 
 export default function InvestorPage() {
-  return <InvestorClient />;
+  return (
+    <>
+      <InvestorClient />
+      <SeoText page="investor" />
+    </>
+  );
 }

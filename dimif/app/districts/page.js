@@ -1,18 +1,14 @@
 import DistrictsClient from "./DistrictsClient";
-import { SEO } from "@/data/seo";
+import { pageMeta } from "@/data/seo";
+import SeoText from "@/components/SeoText";
 
-export const metadata = {
-  title: SEO.districts.title,
-  description: SEO.districts.description,
-  keywords: SEO.districts.keywords,
-  alternates: { canonical: SEO.districts.canonical },
-  openGraph: {
-    title: SEO.districts.title,
-    description: SEO.districts.description,
-    url: SEO.districts.canonical,
-  },
-};
+export const metadata = pageMeta("districts");
 
 export default function DistrictsPage() {
-  return <DistrictsClient />;
+  return (
+    <>
+      <DistrictsClient />
+      <SeoText page="districts" />
+    </>
+  );
 }

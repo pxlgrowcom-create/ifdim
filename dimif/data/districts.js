@@ -53,9 +53,23 @@ export function scoreD(d, sel) {
 }
 
 // Середня вартість ремонту + меблів за м² з калькулятора ремонту (з коефіцієнтом площі)
+// Коефіцієнти площі (1.0 = базова ціна за м²):
+// fixed  — велика фіксована частина (котел, бойлер, кухня, техніка): 0.6 + 40/площа → ×1.6 на 40 м², ×1.0 на 100 м²
+// soft   — менша фіксована частина (щиток, автомати, ввід): 0.8 + 20/площа → ×1.3 на 40 м², ×1.0 на 100 м²
+// volume — знижка за обсяг (стяжка): 0.79 + 8.4/площа, в межах 0.85–1.0 → ×1.0 на 40 м², ×0.93 на 60 м², ×0.87 на 100 м²
+// Фінішні роботи — без коефіцієнта (стіни ≈ підлога × 3, ростуть разом з площею).
+const COEF = {
+  fixed: a => 0.6 + 40 / a,
+  soft: a => 0.8 + 20 / a,
+  volume: a => Math.min(1, Math.max(0.85, 0.79 + 8.4 / a)),
+};
+export function areaCoef(r, area) {
+  const f = COEF[r.coef];
+  return f ? Math.round(f(area) * 100) / 100 : 1;
+}
+
 export function repairAvgPerM2(area) {
-  const c = Math.round((0.6 + 40 / area) * 100) / 100;
-  return Object.values(RD).reduce((s, r) => s + ((r.matMin + r.workMin + r.matMax + r.workMax) / 2) * (r.scaled ? c : 1), 0);
+  return Object.values(RD).reduce((s, r) => s + ((r.matMin + r.workMin + r.matMax + r.workMax) / 2) * areaCoef(r, area), 0);
 }
 
 export function investScore(d, rooms) {
@@ -69,7 +83,7 @@ export function investScore(d, rooms) {
   const uniTimes = uniCoords.map(([la,lo]) => distMin(d.lat, d.lng, la, lo));
   const proxAvg = uniTimes.reduce((s, t) => s + t, 0) / uniTimes.length;
   const xS = Math.min(1, Math.max(0, (18 - proxAvg) / 12));
-  const yS = Math.min(1, Math.max(0, (roi - 4.9) / 2.2));
+  const yS = Math.min(1, Math.max(0, (roi - 4.8) / 2.2));
   const pS = Math.min(1, Math.max(0, (1220 - avgP) / 445));
   const nS = Math.min(1, Math.max(0, (d.nb - 2) / 8));
   const raw = xS * 0.50 + yS * 0.20 + pS * 0.15 + nS * 0.15;
@@ -82,15 +96,14 @@ export function roomsFromArea(a) { return a <= 40 ? 1 : a <= 65 ? 2 : 3; }
 
 // ═══ Repair data ═══
 // $/м² підлоги, курс 45 грн/$. Фінішні роботи: стіни = підлога × 3 × 1330 грн + стеля, підлога, плитка; без коефіцієнта площі.
-// Коефіцієнт площі — тільки для меблів і техніки.
 // Стяжка ~700 грн/м² — одна ціна за матеріали і роботу. Фінішні роботи — прайс майстрів (грудень 2026),
 // матеріали для фінішу — оцінка. Електрика — калькуляція на 100 м². Опалення+каналізація: 193 870 грн на 100 м² разом з роботою (≈58 000 грн), курс 43.
 const RD_BASE = {
-  floor: { name: "Стяжка підлоги", ic: "layers", matMin: 0, matMax: 0, workMin: 14, workMax: 17, scaled: false, allIn: true },
-  electro: { name: "Електромонтаж", ic: "zap", matMin: 8, matMax: 10, workMin: 10, workMax: 13, scaled: false, logistics: true },
-  heat: { name: "Опалення та каналізація (котел, труби, розводка)", ic: "flame", matMin: 27, matMax: 31.5, workMin: 11, workMax: 13.5, scaled: false, logistics: true },
-  finish: { name: "Фінішні роботи (штукатурка, шпаклівка, фарба, плитка, підлога)", ic: "paintBrush", matMin: 50, matMax: 80, workMin: 120, workMax: 146, scaled: false, logistics: true },
-  furniture: { name: "Меблі + техніка (кухня, ванна, спальня, побутова)", ic: "sofa", matMin: 75, matMax: 115, workMin: 20, workMax: 28, scaled: true },
+  floor: { name: "Стяжка підлоги", ic: "layers", matMin: 0, matMax: 0, workMin: 14, workMax: 17, coef: "volume", allIn: true },
+  electro: { name: "Електромонтаж", ic: "zap", matMin: 8, matMax: 10, workMin: 10, workMax: 13, coef: "soft", logistics: true },
+  heat: { name: "Опалення та каналізація (котел, труби, розводка)", ic: "flame", matMin: 27, matMax: 31.5, workMin: 11, workMax: 13.5, coef: "fixed", logistics: true },
+  finish: { name: "Фінішні роботи (штукатурка, шпаклівка, фарба, плитка, підлога)", ic: "paintBrush", matMin: 50, matMax: 80, workMin: 120, workMax: 146, logistics: true },
+  furniture: { name: "Меблі + техніка (кухня, ванна, спальня, побутова)", ic: "sofa", matMin: 75, matMax: 115, workMin: 20, workMax: 28, coef: "fixed" },
 };
 
 // Доставка та логістика матеріалів: +7% (доставка на об'єкт, розвантаження, підйом, довози).

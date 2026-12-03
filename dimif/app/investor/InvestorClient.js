@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { DISTRICTS, fmt, fmtK, investScore, roomsFromArea, RD } from "@/data/districts";
+import { DISTRICTS, fmt, fmtK, investScore, roomsFromArea, RD, areaCoef } from "@/data/districts";
 import { SL, Chip } from "@/components/UI";
 import { ContactForm } from "@/components/Forms";
 import I from "@/components/Icons";
@@ -23,9 +23,8 @@ export default function InvestorClient() {
   const invRent = invD["r" + invRooms + "k"], invYearInc = invRent * 11;
   const invBal = investScore(invD, invRooms);
 
-  const invAreaCoef = Math.round((0.6 + 40 / invArea) * 100) / 100;
   const invRepPerM2 = Math.round(Object.values(RD).reduce((s, r) => {
-    const c = r.scaled ? invAreaCoef : 1;
+    const c = areaCoef(r, invArea);
     const avg = ((r.matMin + r.workMin + r.matMax + r.workMax) / 2) * c;
     return s + avg;
   }, 0));
@@ -38,7 +37,7 @@ export default function InvestorClient() {
   return (
     <section style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 60px" }}>
       <SL iconKey="trendUp" text="Інвестиції в нерухомість" />
-      <h2 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Інвестиції в нерухомість Івано-Франківська</h2>
+      <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Інвестиції в нерухомість Івано-Франківська</h1>
       <p style={{ color: "#7a7a72", fontSize: 18, marginBottom: 32 }}>ROI калькулятор — розрахуйте дохідність, окупність та прибуток за 10 років. 3 університети, 25,000+ студентів.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 28 }}>
         <div style={card}>

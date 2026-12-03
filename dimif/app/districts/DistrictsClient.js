@@ -13,7 +13,7 @@ export default function DistrictsClient() {
   return (
     <section style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px 60px" }}>
       <SL iconKey="building" text="Райони Івано-Франківська" />
-      <h2 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Який район найкращий для вас?</h2>
+      <h1 style={{ fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, marginBottom: 8 }}>Райони Івано-Франківська: який найкращий для вас?</h1>
       <p style={{ color: "#7a7a72", fontSize: 18, marginBottom: 32, maxWidth: 640 }}>10 мікрорайонів Івано-Франківська — порівняйте ціни, інфраструктуру та відстані. Оберіть пріоритети — алгоритм покаже найкращий район.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 32 }}>
         {PRIORITIES.map(p => <Chip key={p.id} active={selPri.includes(p.id)} onClick={() => setSelPri(pr => pr.includes(p.id) ? pr.filter(x => x !== p.id) : [...pr, p.id])}>{I[p.ic](18)} {p.label}</Chip>)}

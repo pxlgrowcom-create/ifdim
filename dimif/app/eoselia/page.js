@@ -1,14 +1,14 @@
 import EoseliaClient from "./EoseliaClient";
-import { SEO } from "@/data/seo";
+import { pageMeta } from "@/data/seo";
+import SeoText from "@/components/SeoText";
 
-export const metadata = {
-  title: SEO.eoselia.title,
-  description: SEO.eoselia.description,
-  keywords: SEO.eoselia.keywords,
-  alternates: { canonical: SEO.eoselia.canonical },
-  openGraph: { title: SEO.eoselia.title, description: SEO.eoselia.description, url: SEO.eoselia.canonical },
-};
+export const metadata = pageMeta("eoselia");
 
 export default function EoseliaPage() {
-  return <EoseliaClient />;
+  return (
+    <>
+      <EoseliaClient />
+      <SeoText page="eoselia" />
+    </>
+  );
 }

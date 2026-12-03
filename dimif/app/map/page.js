@@ -1,14 +1,14 @@
 import MapClient from "./MapClient";
-import { SEO } from "@/data/seo";
+import { pageMeta } from "@/data/seo";
+import SeoText from "@/components/SeoText";
 
-export const metadata = {
-  title: SEO.map.title,
-  description: SEO.map.description,
-  keywords: SEO.map.keywords,
-  alternates: { canonical: SEO.map.canonical },
-  openGraph: { title: SEO.map.title, description: SEO.map.description, url: SEO.map.canonical },
-};
+export const metadata = pageMeta("map");
 
 export default function MapPage() {
-  return <MapClient />;
+  return (
+    <>
+      <MapClient />
+      <SeoText page="map" />
+    </>
+  );
 }

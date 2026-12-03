@@ -1,20 +1,23 @@
 import './globals.css';
-import { SCHEMA_ORG } from '@/data/seo';
+import { SCHEMA_ORG, SEO, OG_IMAGE } from '@/data/seo';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-  title: "Купити квартиру Івано-Франківськ 2027 | Новобудови, ціни, райони — IFdim",
-  description: "Купити квартиру в Івано-Франківську: порівняння 10 районів, 38 новобудов від забудовників blago, Квартал, Ярковиця. Калькулятор єОселя, ціни від $720/м².",
-  keywords: "купити квартиру івано-франківськ, новобудови івано-франківськ, єОселя івано-франківськ, райони івано-франківська",
+  metadataBase: new URL("https://ifdim.com"),
+  title: SEO.home.title,
+  description: SEO.home.description,
+  keywords: SEO.home.keywords,
   openGraph: {
-    title: "Купити квартиру в Івано-Франківську — новобудови, ціни, райони | IFdim",
-    description: "38 новобудов, 10 районів, калькулятор єОселя. Порівняй ціни від $720/м².",
+    title: SEO.home.title,
+    description: SEO.home.description,
     url: "https://ifdim.com",
     siteName: "IFdim — Нерухомість Івано-Франківська",
     locale: "uk_UA",
     type: "website",
+    images: [OG_IMAGE],
   },
+  twitter: { card: "summary_large_image", title: SEO.home.title, description: SEO.home.description, images: [OG_IMAGE.url] },
   robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   alternates: { canonical: "https://ifdim.com" },
   icons: {
