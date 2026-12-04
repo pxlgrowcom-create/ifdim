@@ -62,6 +62,8 @@ const COEF = {
   fixed: a => 0.6 + 40 / a,
   soft: a => 0.8 + 20 / a,
   volume: a => Math.min(1, Math.max(0.85, 0.79 + 8.4 / a)),
+  // меблі: кухня з технікою коштує однаково для будь-якої площі, тому мала квартира дорожча за м²
+  furn: a => 0.4 + 60 / a,
 };
 export function areaCoef(r, area) {
   const f = COEF[r.coef];
@@ -83,7 +85,7 @@ export function investScore(d, rooms) {
   const uniTimes = uniCoords.map(([la,lo]) => distMin(d.lat, d.lng, la, lo));
   const proxAvg = uniTimes.reduce((s, t) => s + t, 0) / uniTimes.length;
   const xS = Math.min(1, Math.max(0, (18 - proxAvg) / 12));
-  const yS = Math.min(1, Math.max(0, (roi - 4.8) / 2.2));
+  const yS = Math.min(1, Math.max(0, (roi - 4.1) / 2.2));
   const pS = Math.min(1, Math.max(0, (1220 - avgP) / 445));
   const nS = Math.min(1, Math.max(0, (d.nb - 2) / 8));
   const raw = xS * 0.50 + yS * 0.20 + pS * 0.15 + nS * 0.15;
@@ -102,8 +104,18 @@ const RD_BASE = {
   floor: { name: "Стяжка підлоги", ic: "layers", matMin: 0, matMax: 0, workMin: 14, workMax: 17, coef: "volume", allIn: true },
   electro: { name: "Електромонтаж", ic: "zap", matMin: 8, matMax: 10, workMin: 10, workMax: 13, coef: "soft", logistics: true },
   heat: { name: "Опалення та каналізація (котел, труби, розводка)", ic: "flame", matMin: 27, matMax: 31.5, workMin: 11, workMax: 13.5, coef: "fixed", logistics: true },
-  finish: { name: "Фінішні роботи (штукатурка, шпаклівка, фарба, плитка, підлога)", ic: "paintBrush", matMin: 50, matMax: 80, workMin: 120, workMax: 146, logistics: true },
-  furniture: { name: "Меблі + техніка (кухня, ванна, спальня, побутова)", ic: "sofa", matMin: 75, matMax: 115, workMin: 20, workMax: 28, coef: "fixed" },
+  // Фінішні роботи без коефіцієнта площі. Курс 45. Стіни = площа квартири × 3.
+  // Стіни: робота 1330 грн/м² стіни (штукатурка, шпаклівка, фарбування, плитка) → ×3 = $85–92 на м² квартири;
+  //   матеріали — з кошторису майстрів: 279 264 грн на 100 м² (плитка + матеріали) ≈ $62/м² → $58–66.
+  walls: { name: "Стіни (штукатурка, шпаклівка, фарбування, плитка)", ic: "paintBrush", matMin: 58, matMax: 66, workMin: 85, workMax: 92, logistics: true },
+  // Підлога: робота ~800 грн/м², матеріали в середньому ~800 грн/м² (ламінат / вініл / плитка).
+  floorcover: { name: "Підлога (ламінат, вініл, плитка)", ic: "hammer", matMin: 15.5, matMax: 20, workMin: 17, workMax: 18.5, logistics: true },
+  // Стеля: ~1100 грн/м² — матеріали + робота разом.
+  ceiling: { name: "Стеля (матеріали + робота)", ic: "home", matMin: 0, matMax: 0, workMin: 23, workMax: 26, allIn: true },
+  // Меблі + техніка (кошторис 12.2026, курс 45): кухня 280 тис. + вбудована техніка 69 тис. + холодильник 30 тис. грн;
+  //   шафи 30–50 тис./шт, ліжка 22–45 тис., ванна 45–90 тис., ТВ 30–50 тис., диван, стіл, світло, штори.
+  //   1-кімн. 40 м² ≈ $333–444/м², 2-кімн. 65 м² ≈ $236–330/м², 3-кімн. 100 м² ≈ $178–261/м².
+  furniture: { name: "Меблі + техніка (кухня, ванна, спальня, побутова)", ic: "sofa", matMin: 160, matMax: 228, workMin: 20, workMax: 27, coef: "furn" },
 };
 
 // Доставка та логістика матеріалів: +7% (доставка на об'єкт, розвантаження, підйом, довози).

@@ -13,7 +13,7 @@ const warmCard = { background: "linear-gradient(145deg, #FEFDF5, #FEF9E7)", bord
 
 export default function RepairClient() {
   const [repA, setRepA] = useState(50);
-  const [repI, setRepI] = useState(["floor", "electro", "heat", "finish", "furniture"]);
+  const [repI, setRepI] = useState(["floor", "electro", "heat", "walls", "floorcover", "ceiling", "furniture"]);
   const toggleR = (id) => setRepI(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]);
   const repTot = repI.reduce((s, id) => { const r = RD[id]; const c = areaCoef(r, repA); return { min: s.min + (r.matMin + r.workMin) * c * repA, max: s.max + (r.matMax + r.workMax) * c * repA }; }, { min: 0, max: 0 });
 
